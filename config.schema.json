@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "instanceId": {
+      "type": ["string", "null"],
+      "description": "Unique identifier for a module instance"
+    },
+    "locale": {
+      "type": ["string", "null"],
+      "description": "Locale used for date and hour formatting"
+    },
+    "staticMode": {
+      "type": "boolean",
+      "description": "Start the timeline at the beginning of the configured day"
+    },
+    "refreshInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Interval in milliseconds for forced timeline refreshes"
+    },
+    "waitFetch": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Time in milliseconds to wait after the first calendar fetch"
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "DOM update animation duration in milliseconds"
+    },
+    "beginHour": {
+      "type": "integer",
+      "description": "Hour offset from the reference day or current hour"
+    },
+    "hourLength": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Total timeline duration in hours"
+    },
+    "hourIndexOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for hour indices"
+    },
+    "dateIndexOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for date indices"
+    },
+    "calendarSet": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "Calendar names to display; null or an empty array includes all calendars"
+    },
+    "eventFilter": {
+      "description": "Callback that returns whether a regularized event should be displayed"
+    },
+    "eventTransformer": {
+      "description": "Callback that transforms a regularized event"
+    },
+    "preProcessor": {
+      "description": "Callback that adjusts or rejects raw calendar event data"
+    },
+    "useSymbol": {
+      "type": "boolean",
+      "description": "Use Font Awesome symbols instead of dot icons"
+    },
+    "notification": {
+      "type": "string",
+      "description": "Incoming notification containing calendar events"
+    },
+    "maxSlots": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum number of event stacks; 0 disables the limit"
+    },
+    "displayLegend": {
+      "type": "boolean",
+      "description": "Display the calendar legend"
+    }
+  }
+}
