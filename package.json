@@ -2,6 +2,7 @@
   "name": "mmm-calendarext3timeline",
   "version": "1.1.0",
   "description": "Successor of CX2Timeline, Magicmirror module",
+  "type": "commonjs",
   "main": "MMM-CalendarExt3Timeline.js",
   "scripts": {
     "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-CalendarExt3Timeline/demo.config.js node --run start:wayland:dev",
