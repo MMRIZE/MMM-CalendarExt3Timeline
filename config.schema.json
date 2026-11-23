@@ -6,6 +6,15 @@
       "type": ["string", "null"],
       "description": "Unique identifier for a module instance"
     },
+    "title": {
+      "type": ["string", "null"],
+      "description": "Title displayed left of the timeline"
+    },
+    "titleWidth": {
+      "type": "string",
+      "pattern": "^([0-9]+(?:\\.[0-9]+)?(px|rem|em|ch|vw|vh)|0)$",
+      "description": "CSS width of the title column"
+    },
     "locale": {
       "type": ["string", "null"],
       "description": "Locale used for date and hour formatting"

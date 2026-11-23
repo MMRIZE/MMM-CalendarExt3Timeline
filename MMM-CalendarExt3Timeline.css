@@ -6,7 +6,29 @@
   position: relative;
 }
 
-.CX3T.bodice::after {
+.CX3T .titleRow {
+  display: grid;
+  grid-template-columns: var(--timelineTitleWidth) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.CX3T .timelineTitle {
+  align-self: start;
+  padding-top: 2px;
+  padding-right: 10px;
+  font-weight: 700;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.CX3T .timelineContent {
+  position: relative;
+  min-width: 0;
+}
+
+.CX3T .timelineContent::after {
   position: absolute;
   top: 0;
   left: 0;

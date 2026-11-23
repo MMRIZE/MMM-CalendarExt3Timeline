@@ -34,9 +34,10 @@ const config = {
     {
       module: "MMM-CalendarExt3Timeline",
       position: "bottom_bar",
-      header: "Timeline",
       config: {
         instanceId: "demoTimeline",
+        title: "Calendar",
+        titleWidth: "120px",
         locale: "de-DE",
         staticMode: false,
         beginHour: -3,

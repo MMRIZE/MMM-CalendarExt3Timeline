@@ -1,6 +1,8 @@
 Module.register('MMM-CalendarExt3Timeline', {
   defaults: {
     instanceId: null,
+    title: null,
+    titleWidth: '120px',
     locale: null,
     staticMode: true,
     refreshInterval: 1000 * 60,
@@ -164,6 +166,29 @@ Module.register('MMM-CalendarExt3Timeline', {
     }
     dom.innerHTML = ''
 
+    let content = document.createElement('div')
+    content.classList.add('timelineContent')
+
+    const title = typeof config.title === 'string' ? config.title.trim() : ''
+    if (title) {
+      const titleWidth = typeof config.titleWidth === 'string'
+        && CSS.supports('width', config.titleWidth)
+        ? config.titleWidth
+        : '120px'
+      dom.style.setProperty('--timelineTitleWidth', titleWidth)
+      let titleRow = document.createElement('div')
+      titleRow.classList.add('titleRow')
+
+      let titleElement = document.createElement('div')
+      titleElement.classList.add('timelineTitle')
+      titleElement.textContent = title
+      titleElement.title = title
+      titleRow.appendChild(titleElement)
+      titleRow.appendChild(content)
+      dom.appendChild(titleRow)
+    } else {
+      dom.appendChild(content)
+    }
 
     let lines = document.createElement('div')
     lines.classList.add('timelines')
@@ -210,8 +235,8 @@ Module.register('MMM-CalendarExt3Timeline', {
       }, '')
       di.appendChild(dxd)
     })
-    dom.appendChild(di)
-    dom.appendChild(hi)
+    content.appendChild(di)
+    content.appendChild(hi)
 
     let i = 0
     for (let stack of stacks) {
@@ -231,8 +256,8 @@ Module.register('MMM-CalendarExt3Timeline', {
       lines.appendChild(tl)
     }
 
-    dom.appendChild(lines)
-    if (config.displayLegend) this.library.displayLegend(dom, events, {useSymbol: config.useSymbol})
+    content.appendChild(lines)
+    if (config.displayLegend) this.library.displayLegend(content, events, {useSymbol: config.useSymbol})
     return dom
   },
 

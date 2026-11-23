@@ -63,8 +63,9 @@ More conventional;
 {
   module: "MMM-CalendarExt3Timeline",
   position: "bottom_center",
-  title: "",
   config: {
+    title: "Family",
+    titleWidth: "120px",
     locale: 'en-US',
     staticMode: false,
     beginHour: -3,
@@ -100,6 +101,8 @@ All the properties are omittable, and if omitted, a default value will be applie
 |**property**|**default**|**description**|
 |---|---|---|
 |`instanceId` | (auto-generated) | When you want more than 1 instance of this module, each instance would need this value to distinguish each other. If you don't assign this property, the `identifier` of the module instance will be assigned automatically but not recommended to use it. (Hard to guess the auto-assigned value.)|
+|`title` | null | Title displayed to the left of the timeline. |
+|`titleWidth` | 120px | CSS width of the title column. |
 |`locale` | (`language` of MM config) | `de` or `ko-KR` or `ja-Jpan-JP-u-ca-japanese-hc-h12`. It defines how to handle and display your date-time values by the locale. When omitted, the default `language` config value of MM. |
 |`calendarSet` | [] | When you want to display only selected calendars, fulfil this array with the targeted calendar name(of the default `calendar` module). <br>e.g) `calendarSet: ['us_holiday', 'office'],`<br> `[]` or `null` will allow all the calendars. |
 |`staticMode` | true | See the `Mode` part. |
