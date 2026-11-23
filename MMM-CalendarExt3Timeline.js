@@ -71,9 +71,23 @@ Module.register('MMM-CalendarExt3Timeline', {
     return stacks
   },
 
+  limitStacks: function(stacks, maxSlots) {
+    if (maxSlots === null || maxSlots === undefined) return stacks
+    if (!Number.isInteger(maxSlots) || maxSlots < 1) return stacks
+    return stacks.slice(0, maxSlots)
+  },
+
+  normalizeHourLength: function(hourLength) {
+    return Math.ceil((hourLength <= 1) ? 6 : hourLength)
+  },
+
+  normalizeTitleWidth: function(titleWidth) {
+    return typeof titleWidth === 'string' ? titleWidth : '120px'
+  },
+
   start: function() {
     this.instanceId = this.config.instanceId ?? this.identifier
-    this.hourLength = Math.ceil((this.config.hourLength <= 1) ? 6 : this.config.hourLength)
+    this.hourLength = this.normalizeHourLength(this.config.hourLength)
     this.eventPool = new Map()
     this.storedEvents = []
     this.refreshTimer = null
@@ -197,9 +211,8 @@ Module.register('MMM-CalendarExt3Timeline', {
 
     const title = typeof config.title === 'string' ? config.title.trim() : ''
     if (title) {
-      const titleWidth = typeof config.titleWidth === 'string'
-        && CSS.supports('width', config.titleWidth)
-        ? config.titleWidth
+      const titleWidth = CSS.supports('width', this.normalizeTitleWidth(config.titleWidth))
+        ? this.normalizeTitleWidth(config.titleWidth)
         : '120px'
       dom.style.setProperty('--timelineTitleWidth', titleWidth)
       let titleRow = document.createElement('div')
@@ -275,11 +288,9 @@ Module.register('MMM-CalendarExt3Timeline', {
 
       const stacks = this.stackEvents(groupEvents)
 
+      const visibleStacks = this.limitStacks(stacks, config.maxSlots)
       let i = 0
-      for (let stack of stacks) {
-        const unlimited = config.maxSlots === null || config.maxSlots === undefined
-        if (!unlimited && config.maxSlots > 0 && i >= config.maxSlots) continue
-
+      for (let stack of visibleStacks) {
         let tl = document.createElement('div')
         tl.classList.add('timeline', 'timeline_' + i++)
         tl.classList.add('timelineGroup_' + groupIndex)
