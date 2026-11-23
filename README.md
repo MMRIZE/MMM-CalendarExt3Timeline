@@ -278,13 +278,13 @@ preProcessor: (e) => {
 - The default `calendar` module cannot emit the exact starting time of `multidays-fullday-event which is passing current moment`. Always it starts from today despite of original event starting time. So this module displays these kinds of multidays-fullday-event weirdly.
 
 
-## History
-### 1.1.0 (2023-01-04)
-- **ADDED** : `preProcessor` to adjust event data when it arrives as notification. It helps to escape side-effect on `eventFilter`, `eventTransformer` early applying.
-- **FIXED** : Timing of `eventFilter/Transformer` was delayed to draw time to prevent side-effects.
->> These features are importnat so would be applied `CX3` and `CX3A` also, but not yet.
-### 1.0.0 (2022-11-11)
-- Released.
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history and notable changes.
+
+## License
+
+This project is licensed under the terms of [LICENSE.md](LICENSE.md).
 
 ## Author
 - Seongnoh Yi (eouia0819@gmail.com)
