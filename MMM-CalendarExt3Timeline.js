@@ -32,12 +32,15 @@ Module.register('MMM-CalendarExt3Timeline', {
   start: function() {
     this.instanceId = this.config.instanceId ?? this.identifier
     this.hourLength = Math.ceil((this.config.hourLength <= 1) ? 6 : this.config.hourLength)
+    this.eventPool = new Map()
+    this.storedEvents = []
+    this.refreshTimer = null
+    this.locale = Intl.getCanonicalLocales(this.config.locale ?? config.language)?.[0] ?? ''
     this._ready = false
 
     let _moduleLoaded = new Promise((resolve, reject) => {
-      import('/' + this.file('CX3_shared.mjs')).then((m) => {
+      import('/' + this.file('CX3_Shared/CX3_shared.js')).then((m) => {
         this.library = m
-        this.library.initModule(this, config.language)
         resolve()
       }).catch((err) => {
         console.error(err)
@@ -91,11 +94,9 @@ Module.register('MMM-CalendarExt3Timeline', {
   },
 
   fetch: function(payload, sender) {
+    this.eventPool.set(sender.identifier, structuredClone(payload))
     this.storedEvents = this.library.regularizeEvents({
-      storedEvents: this.storedEvents,
       eventPool: this.eventPool,
-      payload,
-      sender,
       config: this.config
     })
   },
@@ -105,13 +106,15 @@ Module.register('MMM-CalendarExt3Timeline', {
     dom.classList.add('bodice', 'CX3T_' + this.instanceId, 'CX3T')
     dom = this.draw(dom, this.config)
     if (this.library?.loaded) {
-      this.library.scheduledRefresh({
-        refreshTimer: this.refreshTimer,
-        refreshInterval: this.config.refreshInterval,
-        job: () => {
-          this.updateDom(this.config.animationSpeed)
-        }
-      })
+      if (this.refreshTimer) {
+        clearTimeout(this.refreshTimer)
+        this.refreshTimer = null
+      }
+      this.refreshTimer = setTimeout(() => {
+        clearTimeout(this.refreshTimer)
+        this.refreshTimer = null
+        this.updateDom(this.config.animationSpeed)
+      }, this.config.refreshInterval)
     } else {
       Log.warn('[CX3T] Module is not prepared yet, wait a while.')
     }
@@ -137,7 +140,7 @@ Module.register('MMM-CalendarExt3Timeline', {
     dom.style.setProperty('--nowIndex', ni + '%')
 
     let events = this.library.prepareEvents({
-      storedEvents: this.storedEvents,
+      targetEvents: this.storedEvents,
       range: [sv, ev],
       config: config
     })
