@@ -1,4 +1,3 @@
-/* global Module */
 Module.register('MMM-CalendarExt3Timeline', {
   defaults: {
     instanceId: null,
@@ -48,15 +47,15 @@ Module.register('MMM-CalendarExt3Timeline', {
       })
     })
 
-    let _firstData = new Promise((resolve, reject) => {
+    let _firstData = new Promise((resolve) => {
       this._receiveFirstData = resolve
     })
 
-    let _firstFetched = new Promise((resolve, reject) => {
+    let _firstFetched = new Promise((resolve) => {
       this._firstDataFetched = resolve
     })
 
-    let _domCreated = new Promise((resolve, reject) => {
+    let _domCreated = new Promise((resolve) => {
       this._domReady = resolve
     })
 
@@ -185,7 +184,7 @@ Module.register('MMM-CalendarExt3Timeline', {
       let hxd = document.createElement('div')
       hxd.classList.add('hourIndex', 'index')
       hxd.dataset.hour = d.getHours()
-      hxd.innerHTML = new Intl.DateTimeFormat(this.locale, config.hourIndexOptions).formatToParts(d).reduce((prev, cur, curIndex, arr) => {
+      hxd.innerHTML = new Intl.DateTimeFormat(this.locale, config.hourIndexOptions).formatToParts(d).reduce((prev, cur, curIndex) => {
         prev = prev + `<span class="cellTimeIndexParts ${cur.type} seq_${curIndex}">${cur.value}</span>`
         return prev
       }, '')
@@ -205,7 +204,7 @@ Module.register('MMM-CalendarExt3Timeline', {
       dxd.dataset.datetime = dd[0]
       dxd.dataset.length = dd[1]
       dxd.style.gridColumn = 'span ' + dd[1]
-      dxd.innerHTML = new Intl.DateTimeFormat(this.locale, config.dateIndexOptions).formatToParts(new Date(dd[0])).reduce((prev, cur, curIndex, arr) => {
+      dxd.innerHTML = new Intl.DateTimeFormat(this.locale, config.dateIndexOptions).formatToParts(new Date(dd[0])).reduce((prev, cur, curIndex) => {
         prev = prev + `<span class="cellDateIndexParts ${cur.type} seq_${curIndex}">${cur.value}</span>`
         return prev
       }, '')

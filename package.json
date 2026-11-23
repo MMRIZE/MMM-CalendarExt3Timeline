@@ -5,6 +5,8 @@
   "main": "MMM-CalendarExt3Timeline.js",
   "scripts": {
     "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-CalendarExt3Timeline/demo.config.js node --run start:wayland:dev",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
     "postinstall": "git submodule update --init --recursive",
     "postupdate": "git submodule update --init --recursive",
     "release": "commit-and-tag-version --config ./changelog.config.js",
@@ -28,6 +30,11 @@
   },
   "homepage": "https://github.com/MMRIZE/MMM-CalendarExt3Timeline#readme",
   "devDependencies": {
-    "commit-and-tag-version": "^13.3.0"
+    "@eslint/css": "^2.0.1",
+    "@eslint/js": "^10.0.1",
+    "@eslint/markdown": "^9.0.0",
+    "commit-and-tag-version": "^13.3.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0"
   }
 }
