@@ -3,7 +3,7 @@ A successor of CalendarExtTimeline, a Magicmirror module. A sibling module of MM
 
 
 ## Screenshot
-![screenshot](https://raw.githubusercontent.com/MMRIZE/public_ext_storage/main/MMM-CalendarExt3Timeline/CX3T.png)
+![screenshot](screenshot.png)
 
 
 
