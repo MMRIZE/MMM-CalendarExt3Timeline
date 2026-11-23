@@ -1,6 +1,6 @@
 {
   "name": "mmm-calendarext3timeline",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Successor of CX2Timeline, Magicmirror module",
   "type": "commonjs",
   "main": "MMM-CalendarExt3Timeline.js",
