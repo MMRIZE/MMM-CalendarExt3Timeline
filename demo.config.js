@@ -42,7 +42,8 @@ const config = {
         staticMode: false,
         beginHour: -3,
         hourLength: 12,
-        maxSlots: 5,
+        groupBy: "calendarName",
+        maxSlots: null,
         useSymbol: true,
         displayLegend: true,
         calendarSet: []

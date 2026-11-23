@@ -17,17 +17,58 @@ Module.register('MMM-CalendarExt3Timeline', {
       dayStyle: 'short'
     },
     calendarSet: [],
+    groupBy: 'calendarName',
     eventFilter: null,
     eventTransformer: null,
     preProcessor: null,
     useSymbol: true,
     notification: 'CALENDAR_EVENTS', /* reserved */
-    maxSlots: 5,
+    maxSlots: null,
     displayLegend: false,
   },
 
   getStyles: function () {
     return ['MMM-CalendarExt3Timeline.css']
+  },
+
+  groupEvents: function(events, groupBy) {
+    const groups = new Map()
+    for (let event of events) {
+      let groupName = 'Other'
+      if (typeof groupBy === 'function') {
+        try {
+          groupName = groupBy(event) ?? 'Other'
+        } catch (error) {
+          Log.warn('[CX3T] groupBy callback failed:', error)
+        }
+      } else if (typeof groupBy === 'string' && groupBy) {
+        groupName = event[groupBy] ?? 'Other'
+      }
+      groupName = String(groupName)
+      if (!groups.has(groupName)) groups.set(groupName, [])
+      groups.get(groupName).push(event)
+    }
+    return groups
+  },
+
+  stackEvents: function(events) {
+    const stacks = []
+    for (let event of events) {
+      const availableStack = stacks.find((stack) => {
+        return stack.every((existingEvent) => {
+          return ((existingEvent.startDate <= event.startDate)
+            ? (existingEvent.endDate <= event.startDate)
+            : (event.endDate <= existingEvent.startDate)
+          )
+        })
+      })
+      if (availableStack) {
+        availableStack.push(event)
+      } else {
+        stacks.push([event])
+      }
+    }
+    return stacks
   },
 
   start: function() {
@@ -148,22 +189,7 @@ Module.register('MMM-CalendarExt3Timeline', {
   
     dom.dataset.events = events.length
 
-    let stacks = []
-    for (let event of events) {
-      let availableStack = stacks.find((stack) => {
-        return (!Array.isArray(stack)) ? false : stack.every((ex) => {
-          return ((ex.startDate <= event.startDate)
-            ? (ex.endDate <= event.startDate)
-            : (ex.startDate >= event.endDate)
-          )
-        })
-      })
-      if (Array.isArray(availableStack)) {
-        availableStack.push(event)
-      } else {
-        stacks.push([event])
-      }       
-    }
+    const groups = this.groupEvents(events, config.groupBy)
     dom.innerHTML = ''
 
     let content = document.createElement('div')
@@ -238,22 +264,38 @@ Module.register('MMM-CalendarExt3Timeline', {
     content.appendChild(di)
     content.appendChild(hi)
 
-    let i = 0
-    for (let stack of stacks) {
-      let tl = document.createElement('div')
-      if (0 < config.maxSlots && i >= config.maxSlots) continue 
-      tl.classList.add('timeline', 'timeline_' + i++)
-      for (let event of stack) {
-        let e = this.library.renderEvent(event, {
-          useSymbol: config.useSymbol
-        })
-        if (event.startDate < sv) e.classList.add('fromPast')
-        if (event.endDate > ev) e.classList.add('toFuture')
-        e.style.setProperty('--startPosition', (event.startDate <= sv) ? '0%' : Math.round((event.startDate - sv) / frameLength * 10000) / 100 + '%')
-        e.style.setProperty('--endPosition', (event.endDate >= ev) ? '0%' : Math.round((ev - event.endDate) / frameLength * 10000) / 100 + '%')
-        if (e) tl.appendChild(e)
+    let groupIndex = 0
+    for (let [groupName, groupEvents] of groups) {
+      if (config.groupBy) {
+        let groupTitle = document.createElement('div')
+        groupTitle.classList.add('timelineGroupTitle')
+        groupTitle.textContent = groupName
+        lines.appendChild(groupTitle)
       }
-      lines.appendChild(tl)
+
+      const stacks = this.stackEvents(groupEvents)
+
+      let i = 0
+      for (let stack of stacks) {
+        const unlimited = config.maxSlots === null || config.maxSlots === undefined
+        if (!unlimited && config.maxSlots > 0 && i >= config.maxSlots) continue
+
+        let tl = document.createElement('div')
+        tl.classList.add('timeline', 'timeline_' + i++)
+        tl.classList.add('timelineGroup_' + groupIndex)
+        for (let event of stack) {
+          let e = this.library.renderEvent(event, {
+            useSymbol: config.useSymbol
+          })
+          if (event.startDate < sv) e.classList.add('fromPast')
+          if (event.endDate > ev) e.classList.add('toFuture')
+          e.style.setProperty('--startPosition', (event.startDate <= sv) ? '0%' : Math.round((event.startDate - sv) / frameLength * 10000) / 100 + '%')
+          e.style.setProperty('--endPosition', (event.endDate >= ev) ? '0%' : Math.round((ev - event.endDate) / frameLength * 10000) / 100 + '%')
+          if (e) tl.appendChild(e)
+        }
+        lines.appendChild(tl)
+      }
+      groupIndex++
     }
 
     content.appendChild(lines)

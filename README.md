@@ -105,10 +105,11 @@ All the properties are omittable, and if omitted, a default value will be applie
 |`titleWidth` | 120px | CSS width of the title column. |
 |`locale` | (`language` of MM config) | `de` or `ko-KR` or `ja-Jpan-JP-u-ca-japanese-hc-h12`. It defines how to handle and display your date-time values by the locale. When omitted, the default `language` config value of MM. |
 |`calendarSet` | [] | When you want to display only selected calendars, fulfil this array with the targeted calendar name(of the default `calendar` module). <br>e.g) `calendarSet: ['us_holiday', 'office'],`<br> `[]` or `null` will allow all the calendars. |
+|`groupBy` | `calendarName` | Property name or callback used to group events into separate timelines. Use `null` for the previous flat timeline layout. |
 |`staticMode` | true | See the `Mode` part. |
 |`hourLength` | 24 | Timeline will show this period totally. |
 |`beginHour` | 0 | See the `Mode` part. |
-|`maxSlots` | 5 | How many events will be stacked in timeline. The overflowed events will be hidden. |
+|`maxSlots` | null | Maximum event stacks per group. `null` shows all stacks. |
 |`hourIndexOptions` | {hour: 'numeric'} | The format of hour index. It varies by the `locale` and this option. <br> `locale:'en-US'`, the default displaying will be `6 PM`.<br> See [options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#parameters) |
 |`dateIndexOptions`|{dayStyle: 'short'} | The format of date index of timeline. It varies by the `locale` and this option. <br> `locale:'en-US'`, the default displaying will be `12/25/2022`.<br> See [options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#parameters) |
 |`eventFitler`| callback function | See the `Filtering` part.|
@@ -119,6 +120,20 @@ All the properties are omittable, and if omitted, a default value will be applie
 |`useSymbol` | true | Whether to show font-awesome symbold instead of simple dot icon. |
 |`displayLegend` | false | If you set as true, legend will be displayed. (Only the clanear which has name assigned)|
 |`preProcessor` | callback function | See the `pre-processing` part |
+
+### Event grouping
+
+Events are grouped by `calendarName` by default. Set `groupBy` to another event property or use a callback:
+
+```js
+groupBy: "location",
+```
+
+```js
+groupBy: (event) => event.location || "Other",
+```
+
+Use `groupBy: null` to show one flat timeline without group headings. `maxSlots: null` shows every overlapping event stack; a number limits each group independently.
 
 ## Notification
 ### Incoming Notifications

@@ -11,7 +11,8 @@
     "postinstall": "git submodule update --init --recursive",
     "postupdate": "git submodule update --init --recursive",
     "release": "commit-and-tag-version --config ./changelog.config.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --run lint && node --run test:unit",
+    "test:unit": "node --test tests/unit/**/*.test.mjs"
   },
   "repository": {
     "type": "git",

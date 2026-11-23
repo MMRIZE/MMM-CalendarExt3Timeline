@@ -64,6 +64,9 @@
       },
       "description": "Calendar names to display; null or an empty array includes all calendars"
     },
+    "groupBy": {
+      "description": "Property name or callback used to group events"
+    },
     "eventFilter": {
       "description": "Callback that returns whether a regularized event should be displayed"
     },
@@ -82,9 +85,9 @@
       "description": "Incoming notification containing calendar events"
     },
     "maxSlots": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "Maximum number of event stacks; 0 disables the limit"
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Maximum number of event stacks per group; null disables the limit"
     },
     "displayLegend": {
       "type": "boolean",

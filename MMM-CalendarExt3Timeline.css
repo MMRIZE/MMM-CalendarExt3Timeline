@@ -51,6 +51,16 @@
   margin-bottom: 5px;
 }
 
+.CX3T .timelineGroupTitle {
+  margin-top: 4px;
+  font-size: 75%;
+  font-weight: 700;
+  color: #ccc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .CX3T .event {
   position: absolute;
   top: 0;
