@@ -28,9 +28,24 @@ This is a sibling module of [`MMM-CalendarExt3`](https://github.com/MMRIZE/MMM-C
 
 
 ## Install
+
 ```sh
 cd ~/MagicMirror/modules
 git clone https://github.com/MMRIZE/MMM-CalendarExt3Timeline
+cd MMM-CalendarExt3Timeline
+npm ci
+git submodule update --init --recursive
+```
+
+> Usually, the submodule is initialized automatically by `npm ci`.
+
+## Update
+
+```sh
+cd ~/MagicMirror/modules/MMM-CalendarExt3Timeline
+git pull
+npm ci
+git submodule update --init --recursive
 ```
 
 ## Config
@@ -91,7 +106,7 @@ All the properties are omittable, and if omitted, a default value will be applie
 |`hourLength` | 24 | Timeline will show this period totally. |
 |`beginHour` | 0 | See the `Mode` part. |
 |`maxSlots` | 5 | How many events will be stacked in timeline. The overflowed events will be hidden. |
-|`hourIndexOptions` | {hour: 'numeric'} | The format of hour index. It varies by the `locale` and this option. <br> `locale:'en-US'`, the default displaying will be `6 PM`.<br> See [options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#parameters) | 
+|`hourIndexOptions` | {hour: 'numeric'} | The format of hour index. It varies by the `locale` and this option. <br> `locale:'en-US'`, the default displaying will be `6 PM`.<br> See [options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#parameters) |
 |`dateIndexOptions`|{dayStyle: 'short'} | The format of date index of timeline. It varies by the `locale` and this option. <br> `locale:'en-US'`, the default displaying will be `12/25/2022`.<br> See [options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#parameters) |
 |`eventFitler`| callback function | See the `Filtering` part.|
 |`eventTransformer`| callback function | See the `Transforming` part.|
@@ -117,7 +132,7 @@ You can handle almost all of the visual things with CSS. See the `module.css` an
 - `.event` : Every event has this selector. Each event could have these class name together by its condition.
   - `.toFuture`, `.fromPast`
   - `.calendar_{calendarName}` : Orginal `calendar`
-  - `.passed`, `.future`, `.current`, 
+  - `.passed`, `.future`, `.current`,
   - `.multiday`, `.singleday`, `.fullday`
 
 And `event` also has `dataSet` (`data-*`) as its attributes. (e.g. data-title="...", data-start-date="...") You can use these attributes also.
@@ -202,7 +217,7 @@ staticMode: true,
 beginHour: -3,
 hourLengh: 12,
 ```
-This configuration will make the timeline will show from `9 PM` of the previousday to `9 AM` of the day. (The reference date would depend on whether your current moment is included in the timeline.) 
+This configuration will make the timeline will show from `9 PM` of the previousday to `9 AM` of the day. (The reference date would depend on whether your current moment is included in the timeline.)
 
 ### `staticMode: false`
 The timeline will start from begining of exact hour of current. If it would be `07:45`, timeline would start from `7 AM`. This mode is convenient when you want to focus the current moment.
@@ -247,7 +262,7 @@ preProcessor: (e) => {
 
 ## History
 ### 1.1.0 (2023-01-04)
-- **ADDED** : `preProcessor` to adjust event data when it arrives as notification. It helps to escape side-effect on `eventFilter`, `eventTransformer` early applying. 
+- **ADDED** : `preProcessor` to adjust event data when it arrives as notification. It helps to escape side-effect on `eventFilter`, `eventTransformer` early applying.
 - **FIXED** : Timing of `eventFilter/Transformer` was delayed to draw time to prevent side-effects.
 >> These features are importnat so would be applied `CX3` and `CX3A` also, but not yet.
 ### 1.0.0 (2022-11-11)
