@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.2.1](https://github.com/MMRIZE/MMM-CalendarExt3Timeline/compare/v1.2.0...v1.2.1) (2026-11-27)
+
+### Fixed
+
+* respect basePath for shared module import ([ec42adf](https://github.com/MMRIZE/MMM-CalendarExt3Timeline/commit/ec42adfd6771f98893fdc75bdfa2e2500e0e2cdd))
+
+### Chores
+
+* update devDependencies ([3cf2d60](https://github.com/MMRIZE/MMM-CalendarExt3Timeline/commit/3cf2d6058476222eae643608f4ad9e2701eb044a))
+
 ## [1.2.0](https://github.com/MMRIZE/MMM-CalendarExt3Timeline/compare/v1.1.0...v1.2.0) (2026-11-23)
 
 ### Added
