@@ -94,42 +94,29 @@ Module.register('MMM-CalendarExt3Timeline', {
     this.locale = Intl.getCanonicalLocales(this.config.locale ?? config.language)?.[0] ?? ''
     this._ready = false
 
-    let _moduleLoaded = new Promise((resolve, reject) => {
-      import(new URL(this.file('CX3_Shared/CX3_shared.js'), document.baseURI).href).then((m) => {
-        this.library = m
-        resolve()
-      }).catch((err) => {
-        console.error(err)
-        reject(err)
-      })
-    })
-
-    let _firstData = new Promise((resolve) => {
+    const _firstData = new Promise((resolve) => {
       this._receiveFirstData = resolve
     })
 
-    let _firstFetched = new Promise((resolve) => {
-      this._firstDataFetched = resolve
-    })
-
-    let _domCreated = new Promise((resolve) => {
+    const _domCreated = new Promise((resolve) => {
       this._domReady = resolve
     })
 
-    Promise.allSettled([_moduleLoaded, _firstData, _domCreated]).then ((result) => {
-      this._ready = true
-      this.library.prepareMagic()
-      let {payload, sender} = result[1].value
-      this.fetch(payload, sender)
-      this._firstDataFetched()
-    })
+    void this.initialize({ _domCreated, _firstData })
+  },
 
-    Promise.allSettled([_firstFetched]).then (() => {
-      setTimeout(() => {
-        this.updateDom(this.config.animationSpeed)
-      }, this.config.waitFetch)
-      
-    })
+  async initialize({ _domCreated, _firstData }) {
+    try {
+      this.library = await import(new URL(this.file('CX3_Shared/CX3_shared.js'), document.baseURI).href)
+      const [, { payload, sender }] = await Promise.all([_domCreated, _firstData])
+      this.library.prepareMagic()
+      this._ready = true
+      this.fetch(payload, sender)
+      setTimeout(() => this.updateDom(this.config.animationSpeed), this.config.waitFetch)
+    }
+    catch (error) {
+      Log.error('[CX3T] Module initialization failed:', error)
+    }
   },
 
   notificationReceived: function(notification, payload, sender) {
