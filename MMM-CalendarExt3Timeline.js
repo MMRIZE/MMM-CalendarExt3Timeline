@@ -95,7 +95,7 @@ Module.register('MMM-CalendarExt3Timeline', {
     this._ready = false
 
     let _moduleLoaded = new Promise((resolve, reject) => {
-      import('/' + this.file('CX3_Shared/CX3_shared.js')).then((m) => {
+      import(new URL(this.file('CX3_Shared/CX3_shared.js'), document.baseURI).href).then((m) => {
         this.library = m
         resolve()
       }).catch((err) => {
