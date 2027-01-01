@@ -34,7 +34,7 @@
   "devDependencies": {
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
-    "@eslint/markdown": "^9.0.0",
+    "@eslint/markdown": "^9.1.0",
     "commit-and-tag-version": "^13.5.0",
     "eslint": "^10.16.0",
     "globals": "^17.14.0"
